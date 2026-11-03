@@ -14,6 +14,7 @@ const GROUP = &"blanket_instances"
 const EPSILON = 0.0001
 const MIN_REBAKE_DELAY = 0.03
 const DEFAULT_MATERIAL: StandardMaterial3D = preload("res://addons/blanket/materials/snow_standard.tres")
+const HIDDEN_MATERIAL: StandardMaterial3D = preload("res://addons/blanket/materials/hidden.tres")
 
 #region Exports
 @export var material: Material = DEFAULT_MATERIAL
@@ -216,7 +217,20 @@ func apply_depth() -> void:
 		pipeline.params.depth = current_depth
 		pipeline.update()
 
+	update_material()
 	draw_debug.call_deferred()
+
+
+## Zero depth still leaves a surface - set invisible material
+func update_material() -> void:
+	var shown := HIDDEN_MATERIAL if is_zero_approx(current_depth) else material
+
+	for pipeline in pipelines:
+		var idx := pipeline.surface.idx
+
+		if idx > -1 and idx < mesh_instance.get_surface_override_material_count() \
+				and mesh_instance.get_surface_override_material(idx) != shown:
+			mesh_instance.set_surface_override_material(idx, shown)
 
 
 func rebake() -> void:
@@ -236,11 +250,7 @@ func current_basis() -> Basis:
 
 func on_mesh_changed() -> void:
 	if material:
-		for pipeline in pipelines:
-			var idx := pipeline.surface.idx
-
-			if idx > -1 and idx < mesh_instance.get_surface_override_material_count():
-				mesh_instance.set_surface_override_material(idx, material)
+		update_material()
 
 	draw_debug.call_deferred()
 
