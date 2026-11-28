@@ -66,14 +66,7 @@ var smooth_sum: BlanketShader
 var smooth_write: BlanketShader
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F5:
-		_notification(NOTIFICATION_PREDELETE)
-		_init()
-
-
 func _init() -> void:
-
 	select = BlanketShader.new(SHADER_PATH + "faces/select.glsl")
 	dedupe = BlanketShader.new(SHADER_PATH + "faces/dedupe.glsl")
 	faces = BlanketShader.new(SHADER_PATH + "faces/faces.glsl")
