@@ -17,9 +17,6 @@ class BlanketShader:
 
 	func _init(path: String, specialization_constants := []) -> void:
 		rd = RenderingServer.get_rendering_device()
-		if rd == null:
-			push_warning("Blanket addon needs Forward+ or Mobile - compute shaders are unavailable")
-			return
 
 		var shader_file: RDShaderFile = load(path)
 		var spec_constants := BlanketUtil.create_spec_constants(specialization_constants)
@@ -64,9 +61,15 @@ var normals_sum: BlanketShader
 var normals_write: BlanketShader
 var smooth_sum: BlanketShader
 var smooth_write: BlanketShader
+var is_driver_supported: bool:
+	get: return RenderingServer.get_current_rendering_driver_name() == "vulkan"
 
 
 func _init() -> void:
+	if not is_driver_supported:
+		push_warning("Blanket needs Vulkan - disabled on %s" % RenderingServer.get_current_rendering_driver_name())
+		return
+
 	select = BlanketShader.new(SHADER_PATH + "faces/select.glsl")
 	dedupe = BlanketShader.new(SHADER_PATH + "faces/dedupe.glsl")
 	faces = BlanketShader.new(SHADER_PATH + "faces/faces.glsl")

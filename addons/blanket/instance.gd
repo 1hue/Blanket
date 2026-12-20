@@ -174,6 +174,9 @@ func _process(delta: float) -> void:
 
 
 func setup() -> void:
+	if not BlanketShaders.is_driver_supported:
+		return
+
 	if not is_supported(mesh_instance.mesh):
 		#push_warning("Blanket skipped %s - needs a triangle ArrayMesh" % mesh_instance.name)
 		return
