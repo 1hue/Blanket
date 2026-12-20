@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Fill each boundary edge's wall: a quad grid from the rim up to the surface.
-// Everything lies on the rim at rest - W determines actual raise
+// Everything lies on the rim at rest, W determines actual raise
 #[versions]
 out_u16 = "#define OUT_INDEX_TYPE u16vec3";
 out_u32 = "#define OUT_INDEX_TYPE uvec3";
@@ -92,26 +92,29 @@ bool is_pinched(uint idx, uint slot) {
 // to every index-based check, not just the top quad
 uint grid_vert(uint idx, uint col, uint row) {
 	if (col <= ARCS) {
-		if (is_pinched(idx, 0)) col = 0;
+		if (is_pinched(idx, 0))
+			col = 0;
 	} else if (is_pinched(idx, 1)) {
 		col = COLS - 1;
 	}
 
 	if (row + 1 == ROWS) {
-		return col < COLS / 2
-			? boundary_edges[idx].top[col][0]
-			: boundary_edges[idx].top[COLS - 1 - col][1];
+		return col < COLS / 2 ? boundary_edges[idx].top[col][0] : boundary_edges[idx].top[COLS - 1 - col][1];
 	}
 
-	if (col == 0) return side_vert(boundary_edges[idx].verts.x, row);
-	if (col + 1 == COLS) return side_vert(boundary_edges[idx].verts.y, row);
+	if (col == 0)
+		return side_vert(boundary_edges[idx].verts.x, row);
+	if (col + 1 == COLS)
+		return side_vert(boundary_edges[idx].verts.y, row);
 
 	return wall_grid_base + idx * ((COLS - 2) * (ROWS - 1)) + row * (COLS - 2) + col - 1;
 }
 
 float row_rise(uint row) {
-	if (row == 0) return 0.0;
-	if (row + 1 == ROWS) return 1.0;
+	if (row == 0)
+		return 0.0;
+	if (row + 1 == ROWS)
+		return 1.0;
 
 	float fold = depth > EPSILON ? max(1.0 - FOLD_GAP / depth, RISE_FOLD) : RISE_FOLD;
 
@@ -126,7 +129,8 @@ void write_quad(uint face, uvec4 ring, bool flip) {
 void main() {
 	uint idx = gl_GlobalInvocationID.x;
 
-	if (idx >= min(boundary_count, max_edges)) return;
+	if (idx >= min(boundary_count, max_edges))
+		return;
 
 	vec3 rim_x = out_positions[boundary_edges[idx].verts.x];
 	vec3 rim_y = out_positions[boundary_edges[idx].verts.y];
@@ -155,12 +159,14 @@ void main() {
 			bool side = col == 0 || col + 2 == COLS;
 			bool flip = side ? col > 0 : col % 2 == 1;
 
-			write_quad(face, uvec4(
-				grid_vert(idx, col, row),
-				grid_vert(idx, col + 1, row),
-				grid_vert(idx, col + 1, row + 1),
-				grid_vert(idx, col, row + 1)
-			), flip);
+			write_quad(
+				face,
+				uvec4(
+					grid_vert(idx, col, row), grid_vert(idx, col + 1, row), grid_vert(idx, col + 1, row + 1),
+					grid_vert(idx, col, row + 1)
+				),
+				flip
+			);
 		}
 	}
 }

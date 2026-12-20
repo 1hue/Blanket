@@ -114,7 +114,7 @@ void build_quad(uint face, uint inner_a, uint inner_b, uint outer_b, uint outer_
 }
 
 // shrink only allocates a slot where the corner moved, and merges the pair either
-// side of a flat edge - resolve through the same rule or the arc ends land adrift
+// side of a flat edge - resolve through the same rule or the arc ends miss their verts
 uint end_vert(uint side, uint end) {
 	uint face = edge.faces[side];
 	uint slot = edge.retracted[side][end];

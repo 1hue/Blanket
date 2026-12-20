@@ -1,45 +1,59 @@
 # SPDX-FileCopyrightText: © 2026 1hue
 # SPDX-License-Identifier: MIT
 
-## Covers every mesh in a scene
+## Blanket every mesh in the scene
 ##
-## Drop this in once and it finds the meshes around it, adding a [BlanketInstance] to each one.
-## To skip a mesh, add it to [member exclude_group] - or a parent node, to skip everything under it.
+## Identifies [MeshInstance3D]s and adds [BlanketInstance].[br]
+## To skip a mesh, add to [member exclude_group] (or any intermediate parent).
 @icon("res://addons/blanket/assets/blanket.svg")
 extends Node
 class_name Blanket
 
+enum TargetMode {
+	SIBLINGS, ## All sibling nodes of Blanket, at any level down.
+	CURRENT_SCENE,
+	TREE_ROOT
+}
+
 #region Exports
-## Off stops new insertions and broadcasts. Existing instances stay put
 @export var enabled := true:
 	set(value):
 		enabled = value
 
 		if enabled:
-			cover_siblings()
+			add_instances()
 
-@export_range(0, 3, 0.01, "or_greater") var depth := BlanketParams.DEFAULT_DEPTH:
+@export_range(0, 3, 0.01, "or_greater", "suffix:m") var depth := BlanketParams.DEFAULT_DEPTH:
 	set(value):
 		depth = value
 		push_settings()
 
-## How far a face may tilt from up and still get covered. 90 includes vertical walls
+## How far a face may tilt from up and still get covered. 90 includes vertical walls.
 @export_range(0.0, 90.0, 1.0, "degrees") var max_slope_degrees := BlanketParams.DEFAULT_MAX_SLOPE_DEGREES:
 	set(value):
 		max_slope_degrees = value
 		push_settings()
 
-## When is an edge betwen two faces considered flat
+## When is an edge betwen two faces considered flat.
 @export_range(0.0, 90.0, 1.0, "degrees") var min_crease_degrees := BlanketParams.DEFAULT_MIN_CREASE_DEGREES:
 	set(value):
 		min_crease_degrees = value
 		push_settings()
 
-## Meshes in this group are skipped, as are those under a parent in it
-@export var exclude_group: StringName = &"blanket_exclude"
 @export var material: Material = BlanketInstance.DEFAULT_MATERIAL
 
+@export_group("Meshes")
+
+## Where to look for meshes to be blanketed. [member exclude_group] applies always.
+@export var target_mode := TargetMode.CURRENT_SCENE:
+	set(value):
+		target_mode = value
+		add_instances()
+
+@export var exclude_group: StringName = &"blanket_exclude"
+
 @export_group("Debug", "debug")
+@export var debug_enabled := false
 @export_subgroup("Normals", "debug_normals")
 @export var debug_normals_enabled := false
 @export_range(0, 2, 0.01, "or_greater", "prefer_slider") var debug_normals_length := 0.2
@@ -51,28 +65,71 @@ class_name Blanket
 @export var debug_indices_color := Color("f2e86d")
 #endregion
 
+var root: Node:
+	get:
+		if target_mode == TargetMode.SIBLINGS:
+			return get_parent()
+
+		if Engine.is_editor_hint():
+			return get_tree().edited_scene_root
+
+		return get_tree().current_scene if target_mode == TargetMode.CURRENT_SCENE else get_tree().root
+
+
+func _enter_tree() -> void:
+	get_tree().node_added.connect(on_node_added)
+
+
+func _exit_tree() -> void:
+	get_tree().node_added.disconnect(on_node_added)
+
+
 func _ready() -> void:
-	cover_siblings()
+	add_instances()
 
 
-## Idempotent - is_eligible skips anything already covered
-func cover_siblings() -> void:
+func on_node_added(node: Node) -> void:
+	if enabled and node is MeshInstance3D:
+		add_new_instance.call_deferred(node)
+
+
+func add_new_instance(node: Node) -> void:
 	if not enabled or not is_inside_tree():
 		return
 
-	var parent := get_parent()
-
-	if parent == null:
+	if not is_instance_valid(node) or not root.is_ancestor_of(node):
 		return
 
-	for sibling in parent.get_children():
-		if sibling != self:
-			cover(sibling)
+	if is_excluded(node) or not is_eligible(node):
+		return
+
+	add_instance(node)
+
+
+func is_excluded(node: Node) -> bool:
+	var ancestor := node
+
+	while ancestor != root:
+		if ancestor.is_in_group(exclude_group):
+			return true
+
+		ancestor = ancestor.get_parent()
+
+	return false
+
+
+## Idempotent - is_eligible skips anything already covered
+func add_instances() -> void:
+	if not enabled or not is_inside_tree():
+		return
+
+	for child in root.get_children():
+		add_instances_under(child)
 
 	push_settings()
 
 
-func cover(node: Node) -> void:
+func add_instances_under(node: Node) -> void:
 	if node.is_in_group(exclude_group):
 		return
 
@@ -80,10 +137,9 @@ func cover(node: Node) -> void:
 		add_instance(node)
 
 	for child in node.get_children():
-		cover(child)
+		add_instances_under(child)
 
 
-## A hand-placed instance keeps its own settings. Leave it be
 func is_eligible(mesh_instance: MeshInstance3D) -> bool:
 	if not BlanketInstance.is_supported(mesh_instance.mesh):
 		return false
@@ -95,7 +151,6 @@ func is_eligible(mesh_instance: MeshInstance3D) -> bool:
 	return true
 
 
-## Settings land before add_child - in place by the time _ready bakes
 func add_instance(mesh_instance: MeshInstance3D) -> void:
 	var instance := BlanketInstance.new()
 
@@ -113,23 +168,21 @@ func add_instance(mesh_instance: MeshInstance3D) -> void:
 
 	mesh_instance.add_child(instance)
 
+	if debug_enabled:
+		prints("Blanket cover:", self, mesh_instance.get_path())
 
-## The group spans the whole scene. Filter to what our parent owns - hand-placed instances included
+
 func push_settings() -> void:
 	if not enabled or not is_inside_tree():
 		return
 
-	var parent := get_parent()
-
-	if parent == null:
-		return
-
 	for instance in get_tree().get_nodes_in_group(BlanketInstance.GROUP):
-		if parent.is_ancestor_of(instance):
-			if instance is BlanketInstance:
-				instance.depth = depth
-				instance.max_slope_degrees = max_slope_degrees
-				instance.min_crease_degrees = min_crease_degrees
+		if instance is not BlanketInstance or not root.is_ancestor_of(instance):
+			continue
+
+		instance.depth = depth
+		instance.max_slope_degrees = max_slope_degrees
+		instance.min_crease_degrees = min_crease_degrees
 
 
 func change_depth(delta: int) -> void:

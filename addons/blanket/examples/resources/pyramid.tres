@@ -1,0 +1,36 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://dxcd5bxbkmt8c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r06te"]
+resource_name = "Circle_001_1"
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rvndy"]
+_surfaces = [{
+"aabb": AABB(-2.598076, 0, -1.375, 5.196152, 3, 3),
+"format": 34896613377,
+"index_count": 21,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAAACAAMAAQAEAAMAAAADAAQAAAAFAAEAAAAEAAUA"),
+"name": "Circle_001_1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("/3////9/AAAAAAAA//8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAP9/AAD//wAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "pyramid_Circle_001"
+_surfaces = [{
+"aabb": AABB(-2.598076, 0, -1.375, 5.196152, 3, 3),
+"attribute_data": PackedByteArray("/3//fyYR/78mEf8//3//f/9///8mEf+/2O7/v/9//3/Y7v8/2O7/v/9//38mEf8/2O7/PyYR/7/Y7v8/JhH/P9ju/78="),
+"format": 34896613399,
+"index_count": 21,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUAAwAGAAQABwAIAAkACgALAAwADQAOAA8ADQAQAA4A"),
+"material": SubResource("StandardMaterial3D_r06te"),
+"name": "Circle_001_1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 17,
+"vertex_data": PackedByteArray("/3////9/EccAAAAA//8RxwAAAAAAABHH/3////9/45L/fwAA///jkgAAAAD//9+d//8AAP//353/f////38Rx///AAAAABHH//8AAP//Ecf/f////38b7QAAAAAAABvt//8AAAAAG+0AAAAA////P///AAAAAP8/AAAAAAAA/z///wAA////P3DhG71w4Ru9cOEbvf///3////9/KfFUMlSy1I7iwnFh4sJxYeLCcWH///9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_rvndy")
