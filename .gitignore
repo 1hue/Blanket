@@ -1,7 +1,10 @@
+# Godot 4+ specific ignores
 .godot/
 /android/
 
+# Miscellaneous crap
 .idea
+blender_assets.cats.txt
 *.blend1*
 *.zip
 *.kate-swp
