@@ -12,6 +12,7 @@ height = 256
 noise = SubResource("FastNoiseLite_lquwl")
 seamless = true
 as_normal_map = true
+seamless_blend_skirt = 0.5
 bump_strength = 21.6
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_3t706"]
@@ -23,6 +24,7 @@ height = 256
 noise = SubResource("FastNoiseLite_3t706")
 seamless = true
 as_normal_map = true
+seamless_blend_skirt = 0.5
 bump_strength = 27.4
 
 [resource]
