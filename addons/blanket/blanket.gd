@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: © 2026 1hue
 # SPDX-License-Identifier: MIT
 
-## Covers every mesh in a scene
+## Blanket every mesh in the scene
 ##
-## Drop this in once and it finds the meshes around it, adding a [BlanketInstance] to each one.
-## To skip a mesh, add it to [member exclude_group] - or a parent node, to skip everything under it.
+## Identifies [MeshInstance3D]s and adds [BlanketInstance].[br]
+## To skip a mesh, add to [member exclude_group] (or any intermediate parent).
 @icon("res://addons/blanket/assets/blanket.svg")
 extends Node
 class_name Blanket
@@ -15,12 +15,13 @@ class_name Blanket
 		enabled = value
 
 		if enabled:
-			cover_scope()
+			add_instances()
 
+## Target container of the meshes to be blanketed. Empty means whole scene.
 @export var target: Node:
 	set(value):
 		target = value
-		cover_scope()
+		add_instances()
 
 @export_range(0, 3, 0.01, "or_greater") var depth := BlanketParams.DEFAULT_DEPTH:
 	set(value):
@@ -55,32 +56,33 @@ class_name Blanket
 @export var debug_indices_color := Color("f2e86d")
 #endregion
 
+var root: Node:
+	get:
+		if target:
+			return target
+
+		if Engine.is_editor_hint():
+			return get_tree().edited_scene_root
+
+		return get_tree().root
+
+
 func _ready() -> void:
-	cover_scope()
-
-
-func get_scope() -> Node:
-	if target:
-		return target
-
-	if Engine.is_editor_hint():
-		return get_tree().edited_scene_root
-
-	return get_tree().root
+	add_instances()
 
 
 ## Idempotent - is_eligible skips anything already covered
-func cover_scope() -> void:
+func add_instances() -> void:
 	if not enabled or not is_inside_tree():
 		return
 
-	for child in get_scope().get_children():
-		cover(child)
+	for child in root.get_children():
+		add_instances_under(child)
 
 	push_settings()
 
 
-func cover(node: Node) -> void:
+func add_instances_under(node: Node) -> void:
 	if node.is_in_group(exclude_group):
 		return
 
@@ -88,7 +90,7 @@ func cover(node: Node) -> void:
 		add_instance(node)
 
 	for child in node.get_children():
-		cover(child)
+		add_instances_under(child)
 
 
 func is_eligible(mesh_instance: MeshInstance3D) -> bool:
@@ -127,10 +129,8 @@ func push_settings() -> void:
 	if not enabled or not is_inside_tree():
 		return
 
-	var scope := get_scope()
-
 	for instance in get_tree().get_nodes_in_group(BlanketInstance.GROUP):
-		if scope.is_ancestor_of(instance):
+		if root.is_ancestor_of(instance):
 			if instance is BlanketInstance:
 				instance.depth = depth
 				instance.max_slope_degrees = max_slope_degrees

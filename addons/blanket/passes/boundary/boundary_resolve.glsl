@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: © 2026 1hue
 // SPDX-License-Identifier: MIT
 
-// Work out which vertices each rim skirt hangs from
+// Work out which vertices each boundary edge's side faces should connect to
 #[compute]
 #version 450
 
@@ -64,11 +64,13 @@ void resolve(uint idx, uint slot, uint apex, uint retracted) {
 	boundary_edges[idx].top[0][slot] = apex;
 	boundary_edges[idx].top[ARCS][slot] = retracted;
 
-	if (ARCS < 2) return;
+	if (ARCS < 2)
+		return;
 
 	for (uint i = 0; i < shared_edge_count; i++) {
 		for (uint end = 0; end < 2; end++) {
-			if (shared_edges[i].apexes[end] != apex) continue;
+			if (shared_edges[i].apexes[end] != apex)
+				continue;
 
 			// Which side of the arc runs toward our retracted vert
 			uint side = shared_edges[i].retracted[0][end] == retracted ? 0u : 1u;
@@ -91,7 +93,8 @@ void main() {
 	uint idx = gl_GlobalInvocationID.x;
 
 	// boundary_count counts attempts, not slots - overflow ones were never written
-	if (idx >= min(boundary_count, max_edges)) return;
+	if (idx >= min(boundary_count, max_edges))
+		return;
 
 	uvec2 verts = boundary_edges[idx].verts;
 	uint face = boundary_edges[idx].face;

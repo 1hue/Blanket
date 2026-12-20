@@ -1,19 +1,21 @@
 # SPDX-FileCopyrightText: © 2026 1hue
 # SPDX-License-Identifier: MIT
 
-## Covers one mesh
+## Blanket one mesh
 ##
-## Add this under a [MeshInstance3D] and it grows a layer of cover over every surface facing upward.
-## [Blanket] adds these across a whole scene - place one by hand when a mesh needs its own depth or material.
+## Add as child of [MeshInstance3D].[br]
+## Adds an additional surface on that mesh and hands off the mesh buffers to compute shaders.[br]
+## [Blanket] node adds these across a whole scene - place manually when a mesh needs its own depth or material.
 @icon("res://addons/blanket/assets/blanket_instance.svg")
 extends Node3D
 class_name BlanketInstance
 
-## Helps [Blanket] above find us without a tree walk
+## Helps parent [Blanket] find us without a tree walk
 const GROUP = &"blanket_instances"
 const EPSILON = 0.0001
 const MIN_REBAKE_DELAY = 0.03
 const DEFAULT_MATERIAL: StandardMaterial3D = preload("res://addons/blanket/materials/snow_standard.tres")
+## Used to hide when depth=0
 const HIDDEN_MATERIAL: StandardMaterial3D = preload("res://addons/blanket/materials/hidden.tres")
 
 #region Exports
@@ -24,10 +26,10 @@ const HIDDEN_MATERIAL: StandardMaterial3D = preload("res://addons/blanket/materi
 		depth = value
 		set_process(not is_equal_approx(depth, current_depth))
 
-## How quickly the layer settles toward [member depth]
-@export_range(0.1, 20.0, 0.1, "or_greater") var settle_rate := 6.0
+## Current [member depth] easing
+@export_range(0.1, 20.0, 0.1, "or_greater") var smoothing := 6.0
 
-## How far a face may tilt from up and still get covered. 90 includes vertical walls
+## Steep surfaces shouldn't be blanketed. 90deg includes vertical walls.
 @export_range(0.0, 90.0, 1.0, "degrees") var max_slope_degrees := BlanketParams.DEFAULT_MAX_SLOPE_DEGREES:
 	set(value):
 		if is_equal_approx(max_slope_degrees, value):
@@ -43,13 +45,13 @@ const HIDDEN_MATERIAL: StandardMaterial3D = preload("res://addons/blanket/materi
 		min_crease_degrees = value
 		queue_rebake()
 
-## Rotating or scaling a mesh moves which faces point up, so the selection needs rebuilding
+## Rotating or scaling a mesh moves which faces point up so the selection (in compute) needs rebuilding
 @export var rebake_on_transform := true:
 	set(value):
 		rebake_on_transform = value
 		prev_basis = current_basis()
 
-## Quiet time before a rebake - dragging a rotation handle would otherwise rebake every frame
+## Debounce. Dragging a rotation handle would otherwise rebake every frame.
 @export_range(0.03, 1.0, 0.01, "or_greater") var rebake_delay := 0.2:
 	set(value):
 		rebake_delay = maxf(value, MIN_REBAKE_DELAY)
@@ -157,13 +159,13 @@ func _notification(what: int) -> void:
 	queue_rebake()
 
 
-## Framerate-independent exponential ease - lerp alone would tie the curve to framerate
+## Framerate-independent exponential ease. Lerp would tie the curve to framerate.
 func _process(delta: float) -> void:
 	if is_equal_approx(current_depth, depth):
 		set_process(false)
 		return
 
-	current_depth = lerp(current_depth, depth, 1.0 - exp(-settle_rate * delta))
+	current_depth = lerp(current_depth, depth, 1.0 - exp(-smoothing * delta))
 
 	if absf(depth - current_depth) < EPSILON:
 		current_depth = depth
