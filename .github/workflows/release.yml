@@ -1,4 +1,4 @@
-name: Attach store zip
+name: Attach release zip
 
 on:
   release:
