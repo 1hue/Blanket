@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: © 2026 1hue
 // SPDX-License-Identifier: MIT
 
-// Bridge each shared edge with a fan at both apexes and a strip between their arcs
+// Bridge each shared edge with a fan at both apexes and a strip between arcs
 #[versions]
 out_u16 = "#define OUT_INDEX_TYPE u16vec3";
 out_u32 = "#define OUT_INDEX_TYPE uvec3";
@@ -91,8 +91,8 @@ void write_triangle(uint face, uvec3 verts, bool reverse) {
 // Anchors: retracted on one face, crease, retracted on the other
 vec3 arc_point(mat3 anchors, vec3 apex, uint segment) {
 	vec3 p = segment > BEVEL_SEGMENTS
-	? mix(anchors[1], anchors[2], float(segment - BEVEL_SEGMENTS) / float(BEVEL_SEGMENTS))
-	: mix(anchors[0], anchors[1], float(segment) / float(BEVEL_SEGMENTS));
+		? mix(anchors[1], anchors[2], float(segment - BEVEL_SEGMENTS) / float(BEVEL_SEGMENTS))
+		: mix(anchors[0], anchors[1], float(segment) / float(BEVEL_SEGMENTS));
 
 	// The straight mix cuts inside the circle - push it back out
 	float radius = distance(anchors[0], apex);
@@ -146,13 +146,16 @@ mat3 arc_anchors(uint end) {
 
 // Arc 0 is the apex, arc ARCS is the outermost, whose ends bevel_shrink already wrote
 uint fan_vert(uint end, uint arc, uint segment) {
-	if (arc == 0) return edge.apexes[end];
+	if (arc == 0)
+		return edge.apexes[end];
 
 	if (arc == ARCS) {
 		uvec2 pair = arc_ends(end);
 
-		if (segment == 0) return pair.x;
-		if (segment == SEGMENTS) return pair.y;
+		if (segment == 0)
+			return pair.x;
+		if (segment == SEGMENTS)
+			return pair.y;
 
 		return outer_base + end * (ARC_VERTS - 2) + segment - 1;
 	}
@@ -181,11 +184,8 @@ void build_gap(uint face_base) {
 void build_strip(uint face_base) {
 	for (uint segment = 0; segment < SEGMENTS; segment++) {
 		build_quad(
-			face_base + segment * 2,
-			fan_vert(0, ARCS, segment),
-			fan_vert(0, ARCS, segment + 1),
-			fan_vert(1, ARCS, segment + 1),
-			fan_vert(1, ARCS, segment),
+			face_base + segment * 2, fan_vert(0, ARCS, segment), fan_vert(0, ARCS, segment + 1),
+			fan_vert(1, ARCS, segment + 1), fan_vert(1, ARCS, segment),
 			segment % 2 == 1, // Alternate so neither side collects every extra edge
 			false
 		);
@@ -207,7 +207,8 @@ void build_fan(uint end, uint face_base) {
 			uint vert = fan_vert(end, arc, segment);
 
 			// The outer arc's ends are shrink's verts, already written
-			if (arc == ARCS && (segment == 0 || segment == SEGMENTS)) continue;
+			if (arc == ARCS && (segment == 0 || segment == SEGMENTS))
+				continue;
 
 			write_vertex(vert, mix(apex, arc_point(anchors, apex, segment), t));
 			write_color(vert, arc == ARCS ? COLOR_OUTER : COLOR_ARC);
@@ -224,11 +225,8 @@ void build_fan(uint end, uint face_base) {
 
 		for (uint segment = 0; segment < SEGMENTS; segment++) {
 			build_quad(
-				band + segment * 2,
-				fan_vert(end, arc, segment),
-				fan_vert(end, arc, segment + 1),
-				fan_vert(end, arc + 1, segment + 1),
-				fan_vert(end, arc + 1, segment),
+				band + segment * 2, fan_vert(end, arc, segment), fan_vert(end, arc, segment + 1),
+				fan_vert(end, arc + 1, segment + 1), fan_vert(end, arc + 1, segment),
 				(arc + segment) % 2 == 1, // Alternate the diagonal
 				reverse
 			);
@@ -239,12 +237,14 @@ void build_fan(uint end, uint face_base) {
 void main() {
 	uint idx = gl_GlobalInvocationID.x;
 
-	if (idx >= shared_edge_count) return;
+	if (idx >= shared_edge_count)
+		return;
 
 	edge = shared_edges[idx];
 
 	// (0, 0) is zero-init = degenerate edge
-	if (edge.apexes.x == edge.apexes.y) return;
+	if (edge.apexes.x == edge.apexes.y)
+		return;
 
 	uint fan_verts = (ARCS - 1) * ARC_VERTS + ARC_VERTS - 2;
 	uint fan_faces = SEGMENTS + (ARCS - 1) * SEGMENTS * 2;
