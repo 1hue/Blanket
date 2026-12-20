@@ -1,0 +1,26 @@
+name: Attach store zip
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  store-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Zip and attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          zip_name="$REPO_NAME-v${TAG#v}-store.zip"
+          git archive --format=zip -o "$zip_name" HEAD -- addons
+          gh release upload "$TAG" "$zip_name"

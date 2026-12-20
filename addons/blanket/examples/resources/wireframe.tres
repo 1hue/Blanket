@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://kq3xfmaahe8r"]
+
+[ext_resource type="Shader" uid="uid://umonmhtdx211" path="res://addons/multimesh_import/demo/materials/wireframe.gdshader" id="1_x7k2m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_x7k2m")
+shader_parameter/albedo = Color(1, 1, 1, 1)

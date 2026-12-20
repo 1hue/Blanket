@@ -1,6 +1,6 @@
 ## Blanket
 
-![Screenshot of a scene of meshes with snow cover](demo/assets/hero-crop.webp)
+![Screenshot of a scene of meshes with snow cover](.github/assets/hero-crop.webp)
 
 Procedural surface cover for Godot 4.
 
@@ -31,7 +31,7 @@ Depth can then be animated at runtime cheaply without a rebake.
 > [!NOTE]
 > Your meshes are safe - never modified.
 
-![Screenshot of a sphere mesh with snow cover](demo/assets/screenshot_2.png)
+![Screenshot of a sphere mesh with snow cover](.github/assets/screenshot_2.png)
 
 ## Under the Hood
 

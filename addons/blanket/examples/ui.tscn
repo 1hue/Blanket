@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://dqridk2jbfvlv"]
+
+[ext_resource type="Script" uid="uid://jt62rx4c37bn" path="res://addons/blanket/examples/fps_counter.gd" id="1_2bb2w"]
+[ext_resource type="Script" uid="uid://bo1a68xti2vpv" path="res://addons/blanket/examples/ui.gd" id="1_t1jar"]
+[ext_resource type="Texture2D" uid="uid://d1dt1jirl01ac" path="res://addons/blanket/examples/icons/page_previous.svg" id="3_w8kq4"]
+[ext_resource type="Texture2D" uid="uid://ba4bvaikwa1cc" path="res://addons/blanket/examples/icons/page_next.svg" id="4_m2xvh"]
+[ext_resource type="Texture2D" uid="uid://cg7nc7vqamgtv" path="res://addons/blanket/examples/icons/play.svg" id="5_t9fj3"]
+[ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://addons/blanket/examples/icons/pause.svg" id="6_p4w7z"]
+[ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://addons/blanket/examples/icons/box_mesh.svg" id="7_c5m8w"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_h8v3p"]
+device = -1
+physical_keycode = 70
+
+[sub_resource type="Shortcut" id="Shortcut_m5t9q"]
+events = [SubResource("InputEventKey_h8v3p")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_b6m1t"]
+action = &"ui_left"
+
+[sub_resource type="InputEventAction" id="InputEventAction_x2f9q"]
+action = &"ui_focus_prev"
+
+[sub_resource type="InputEventKey" id="InputEventKey_n8c4j"]
+device = -1
+physical_keycode = 44
+
+[sub_resource type="Shortcut" id="Shortcut_v3h7d"]
+events = [SubResource("InputEventAction_b6m1t"), SubResource("InputEventAction_x2f9q"), SubResource("InputEventKey_n8c4j")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_g5w2k"]
+action = &"ui_right"
+
+[sub_resource type="InputEventAction" id="InputEventAction_t7p3r"]
+action = &"ui_focus_next"
+
+[sub_resource type="InputEventKey" id="InputEventKey_q9y6s"]
+device = -1
+physical_keycode = 78
+
+[sub_resource type="InputEventKey" id="InputEventKey_y4b8n"]
+device = -1
+physical_keycode = 46
+
+[sub_resource type="Shortcut" id="Shortcut_j4n8x"]
+events = [SubResource("InputEventAction_g5w2k"), SubResource("InputEventAction_t7p3r"), SubResource("InputEventKey_q9y6s"), SubResource("InputEventKey_y4b8n")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_d1k5m"]
+device = -1
+physical_keycode = 32
+
+[sub_resource type="Shortcut" id="Shortcut_w6r2b"]
+events = [SubResource("InputEventKey_d1k5m")]
+
+[node name="UI" type="CanvasLayer" unique_id=1445664382]
+script = ExtResource("1_t1jar")
+play_icon = ExtResource("5_t9fj3")
+pause_icon = ExtResource("6_p4w7z")
+
+[node name="Margin" type="Control" parent="." unique_id=472826030]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FpsCounter" type="Label" parent="Margin" unique_id=792036551]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_bottom = 49.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "%d fps
+%d low"
+script = ExtResource("1_2bb2w")
+
+[node name="BoxContainer" type="BoxContainer" parent="Margin" unique_id=1529206796]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = -31.0
+offset_right = 138.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="ButtonWireframe" type="Button" parent="Margin/BoxContainer" unique_id=1348276951]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Wireframe"
+focus_mode = 3
+accessibility_name = "Wireframe"
+toggle_mode = true
+shortcut = SubResource("Shortcut_m5t9q")
+icon = ExtResource("7_c5m8w")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonPrev" type="Button" parent="Margin/BoxContainer" unique_id=1615407478]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Previous"
+focus_mode = 3
+accessibility_name = "Previous"
+shortcut = SubResource("Shortcut_v3h7d")
+icon = ExtResource("3_w8kq4")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonNext" type="Button" parent="Margin/BoxContainer" unique_id=1240901356]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Next"
+focus_mode = 3
+accessibility_name = "Next"
+shortcut = SubResource("Shortcut_j4n8x")
+icon = ExtResource("4_m2xvh")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonPlay" type="Button" parent="Margin/BoxContainer" unique_id=1083527914]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Pause"
+focus_mode = 3
+accessibility_name = "Pause"
+toggle_mode = true
+button_pressed = true
+shortcut = SubResource("Shortcut_w6r2b")
+icon = ExtResource("6_p4w7z")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RenderInfo" type="Label" parent="Margin" unique_id=597009182]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -112.0
+offset_top = -75.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Objects: %d
+Primitives: %d
+Draw calls: %d"
+
+[node name="DepthSlider" type="VSlider" parent="Margin" unique_id=1426340671]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 1.0
+offset_right = 16.0
+grow_vertical = 0
+accessibility_name = "Change snow depth"
+max_value = 10.0
+step = 0.01

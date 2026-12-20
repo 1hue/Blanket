@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://r1w7t7yvxju7"]
+
+[ext_resource type="Script" uid="uid://bcib73deqlbx0" path="res://addons/blanket/examples/camera_rig.gd" id="1_oud5t"]
+
+[node name="CameraRig" type="Node3D" unique_id=574430712]
+transform = Transform3D(0.9999301, 0, 0, 0, 1, 0, 0, 0, 0.9999301, 0, 0, 0)
+script = ExtResource("1_oud5t")
+rotation_speed = 0.03490658503988659
+sensitivity = 0.007
+min_elevation = 0.01745329251994329
+camera_distance = 10.0
+
+[node name="Arm" type="Node3D" parent="." unique_id=1386402957]
+transform = Transform3D(1, 0, 0, 0, 0.88781536, 0.4601998, 0, -0.4601998, 0.88781536, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Arm" unique_id=628604127]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+current = true

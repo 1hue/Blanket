@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://g813oa3u8glg"]
+
+[ext_resource type="Script" uid="uid://x3cr4jp6yjen" path="res://addons/blanket/examples/main.gd" id="1_au1l0"]
+[ext_resource type="PackedScene" uid="uid://r1w7t7yvxju7" path="res://addons/blanket/examples/camera_rig.tscn" id="3_d70j4"]
+[ext_resource type="ArrayMesh" uid="uid://miy30mltnkue" path="res://addons/blanket/examples/resources/complex.tres" id="4_7a6vi"]
+[ext_resource type="ArrayMesh" uid="uid://dxcd5bxbkmt8c" path="res://addons/blanket/examples/resources/pyramid.tres" id="5_au1l0"]
+[ext_resource type="ArrayMesh" uid="uid://jr86rgt5b3c5" path="res://addons/blanket/examples/resources/dome.tres" id="6_kbqbn"]
+[ext_resource type="Script" uid="uid://bgvm7sqcuvpec" path="res://addons/blanket/blanket.gd" id="7_7a6vi"]
+[ext_resource type="ArrayMesh" uid="uid://dt8n7xksfllk7" path="res://addons/blanket/examples/resources/house.tres" id="7_iscmt"]
+[ext_resource type="Texture2D" uid="uid://brlrmkr4qyebn" path="res://addons/blanket/examples/resources/texture_09.png" id="8_7a6vi"]
+[ext_resource type="PackedScene" uid="uid://dqridk2jbfvlv" path="res://addons/blanket/examples/ui.tscn" id="9_qk4mt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_top_color = Color(0.3268, 0.5073, 0.76, 1)
+sky_horizon_color = Color(0.5175, 0.65262496, 0.69, 1)
+ground_bottom_color = Color(0.030599998, 0.07317001, 0.09, 1)
+ground_horizon_color = Color(0.5175, 0.65262496, 0.69, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d70j4"]
+size = Vector2(50, 25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7a6vi"]
+albedo_texture = ExtResource("8_7a6vi")
+uv1_scale = Vector3(20, 10, 20)
+
+[node name="Main" type="Node3D" unique_id=1983684945]
+script = ExtResource("1_au1l0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1840859551]
+environment = SubResource("Environment_0xm2m")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="WorldEnvironment" unique_id=409684329]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 11, 11, 0)
+shadow_enabled = true
+area_range = 12.522
+area_size = Vector2(29.461708, 12.621452)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1063604834]
+transform = Transform3D(0.91702014, 0.15175356, 0.3688427, 0.06770844, -0.9705959, 0.2309965, 0.39305183, -0.18685469, -0.900331, 12.663132, 10.932959, -8.787261)
+light_color = Color(1, 0.9946667, 0.96, 1)
+light_energy = 0.824
+shadow_enabled = true
+
+[node name="UI" parent="." unique_id=1327980401 instance=ExtResource("9_qk4mt")]
+
+[node name="Blanket" type="Node" parent="." unique_id=1470922003]
+script = ExtResource("7_7a6vi")
+max_slope_degrees = 67.0
+metadata/_custom_type_script = "uid://bgvm7sqcuvpec"
+
+[node name="CameraRig" parent="." unique_id=574430712 node_paths=PackedStringArray("targets", "bounds") instance=ExtResource("3_d70j4")]
+targets = [NodePath("../Meshes/Pyramid"), NodePath("../Meshes/Dome"), NodePath("../Meshes/Complex"), NodePath("../Meshes/House")]
+bounds = NodePath("../Plane")
+auto_rotate = false
+min_elevation = -1.5533430342749532
+
+[node name="Meshes" type="Node3D" parent="." unique_id=1165838092]
+
+[node name="Pyramid" type="MeshInstance3D" parent="Meshes" unique_id=998714145]
+mesh = ExtResource("5_au1l0")
+
+[node name="Dome" type="MeshInstance3D" parent="Meshes" unique_id=250375733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+mesh = ExtResource("6_kbqbn")
+
+[node name="Complex" type="MeshInstance3D" parent="Meshes" unique_id=453377791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+mesh = ExtResource("4_7a6vi")
+
+[node name="House" type="MeshInstance3D" parent="Meshes" unique_id=485682947]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24, 0, 0)
+mesh = ExtResource("7_iscmt")
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1751845293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+mesh = SubResource("PlaneMesh_d70j4")
+surface_material_override/0 = SubResource("StandardMaterial3D_7a6vi")
+
+[connection signal="depth_changed" from="UI" to="." method="set_depth"]
+[connection signal="next_pressed" from="UI" to="CameraRig" method="cycle_target" binds= [1]]
+[connection signal="play_toggled" from="UI" to="CameraRig" method="set_auto_rotate"]
+[connection signal="previous_pressed" from="UI" to="CameraRig" method="cycle_target" binds= [-1]]
+[connection signal="wireframe_toggled" from="UI" to="." method="show_wireframe"]
