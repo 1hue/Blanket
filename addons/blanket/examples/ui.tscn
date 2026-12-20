@@ -8,12 +8,18 @@
 [ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://addons/blanket/examples/icons/pause.svg" id="6_p4w7z"]
 [ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://addons/blanket/examples/icons/box_mesh.svg" id="7_c5m8w"]
 
-[sub_resource type="InputEventKey" id="InputEventKey_h8v3p"]
+[sub_resource type="InputEventKey" id="InputEventKey_m5bk7"]
 device = -1
-physical_keycode = 70
+keycode = 72
+unicode = 104
+
+[sub_resource type="InputEventKey" id="InputEventKey_jrqrh"]
+device = -1
+keycode = 70
+unicode = 102
 
 [sub_resource type="Shortcut" id="Shortcut_m5t9q"]
-events = [SubResource("InputEventKey_h8v3p")]
+events = [SubResource("InputEventKey_m5bk7"), SubResource("InputEventKey_jrqrh")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_b6m1t"]
 action = &"ui_left"
@@ -49,8 +55,13 @@ events = [SubResource("InputEventAction_g5w2k"), SubResource("InputEventAction_t
 device = -1
 physical_keycode = 32
 
+[sub_resource type="InputEventKey" id="InputEventKey_1ncrs"]
+device = -1
+keycode = 80
+unicode = 112
+
 [sub_resource type="Shortcut" id="Shortcut_w6r2b"]
-events = [SubResource("InputEventKey_d1k5m")]
+events = [SubResource("InputEventKey_d1k5m"), SubResource("InputEventKey_1ncrs")]
 
 [node name="UI" type="CanvasLayer" unique_id=1445664382]
 script = ExtResource("1_t1jar")

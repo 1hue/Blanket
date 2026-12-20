@@ -19,12 +19,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event is not InputEventKey or not event.pressed or event.echo:
 		return
 
-	if event.keycode == KEY_EQUAL or event.keycode == KEY_KP_ADD:
-		change_depth(1)
-	elif event.keycode == KEY_MINUS or event.keycode == KEY_KP_SUBTRACT:
-		change_depth(-1)
-	elif event.keycode == KEY_BACKSPACE:
-		change_depth(0)
+	match event.keycode:
+		KEY_EQUAL, KEY_KP_ADD, KEY_PAGEUP, KEY_UP:
+			change_depth(1)
+		KEY_MINUS, KEY_KP_SUBTRACT, KEY_PAGEDOWN, KEY_DOWN:
+			change_depth(-1)
+		KEY_BACKSPACE, KEY_HOME, KEY_KP_0:
+			change_depth(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
