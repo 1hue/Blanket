@@ -4,7 +4,7 @@ REPO := $(basename $(notdir $(shell git remote get-url origin)))
 BRANCH := $(shell git branch --show-current)
 VERSION := $(shell sed -n 's/^version="\(.*\)"/\1/p' addons/blanket/plugin.cfg)
 
-.PHONY: copyright repo-zip store-zip
+.PHONY: copyright zip zip-release
 
 # Add missing SPDX headers, extend year range in files changed since last commit
 copyright:
