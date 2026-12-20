@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: © 2026 1hue
+# SPDX-License-Identifier: MIT
+
 extends Node3D
 
 @onready var blanket: Blanket = get_node_or_null("Blanket")

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: © 2026 1hue
+// SPDX-License-Identifier: MIT
+
 shader_type spatial;
 render_mode wireframe, unshaded;
 
