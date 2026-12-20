@@ -20,7 +20,7 @@ Eliminate the tedious work of reauthoring all of your 3D models - uniform effect
 
 Everything runs on the GPU through compute shaders. **No GDExtension needed**.
 
-Meshes are checked for upward faces. The `Blanket`'s `target` controls which meshes are eligible. Leave empty to cover the whole scene. Exclude by adding to `exclude_group`.
+Meshes are checked for upward faces. `target_mode` controls which meshes are eligible. Exclude nodes by adding to `exclude_group`.
 
 Upward faces are identified, extruded and bevelled through a handful of compute dispatches, no mesh data copied back to the CPU. This happens as a one-time bake at initialization.
 
@@ -70,7 +70,7 @@ This addon demonstrates advanced GLSL use in Godot. Lots to be excited about.
 
 Download via Godot Asset Store or download the zip and manually copy the `addons/blanket/` folder to your project. Enable addon via Project -> Project Settings -> Addons. If you see errors, restart editor to ensure the `BlanketShaders` global is loaded.
 
-Add a `Blanket` node anywhere in your scene, like you would `WorldEnvironment`. It covers everything by default - set its `target` to cover only the meshes under that node.
+Add a `Blanket` node anywhere in your scene. Select `target_mode` to indicate which meshes should be blanketed: sibling nodes of `Blanket` vs scene-wide, etc.
 
 To skip a mesh, assign it the `blanket_exclude` group. In case of imported models (`.glb`, `.fbx`, etc.), any parent with this group works too.
 

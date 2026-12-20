@@ -52,7 +52,6 @@ shadow_enabled = true
 
 [node name="Blanket" type="Node" parent="." unique_id=1470922003]
 script = ExtResource("7_7a6vi")
-max_slope_degrees = 67.0
 metadata/_custom_type_script = "uid://bgvm7sqcuvpec"
 
 [node name="CameraRig" parent="." unique_id=574430712 node_paths=PackedStringArray("targets", "bounds") instance=ExtResource("3_d70j4")]
