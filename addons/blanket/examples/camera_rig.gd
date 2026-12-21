@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 
 @tool
-class_name CameraRig
 extends Node3D
 
 @export var targets: Array[Node3D]

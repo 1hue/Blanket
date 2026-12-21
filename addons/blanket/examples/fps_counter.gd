@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: © 2026 1hue
 # SPDX-License-Identifier: MIT
 
-class_name FpsCounter
 extends Label
 
 const WINDOW_SECONDS := 10

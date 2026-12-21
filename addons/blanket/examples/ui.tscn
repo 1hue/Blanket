@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://dqridk2jbfvlv"]
+[gd_scene format=3 uid="uid://b78ar5f5dpio4"]
 
-[ext_resource type="Script" uid="uid://jt62rx4c37bn" path="res://addons/blanket/examples/fps_counter.gd" id="1_2bb2w"]
-[ext_resource type="Script" uid="uid://bo1a68xti2vpv" path="res://addons/blanket/examples/ui.gd" id="1_t1jar"]
-[ext_resource type="Texture2D" uid="uid://d1dt1jirl01ac" path="res://addons/blanket/examples/icons/page_previous.svg" id="3_w8kq4"]
-[ext_resource type="Texture2D" uid="uid://ba4bvaikwa1cc" path="res://addons/blanket/examples/icons/page_next.svg" id="4_m2xvh"]
-[ext_resource type="Texture2D" uid="uid://cg7nc7vqamgtv" path="res://addons/blanket/examples/icons/play.svg" id="5_t9fj3"]
-[ext_resource type="Texture2D" uid="uid://tv0uuwf5i7k2" path="res://addons/blanket/examples/icons/pause.svg" id="6_p4w7z"]
-[ext_resource type="Texture2D" uid="uid://cskh4w5etq15d" path="res://addons/blanket/examples/icons/box_mesh.svg" id="7_c5m8w"]
+[ext_resource type="Script" uid="uid://cnpy6ivn3yuf2" path="res://addons/blanket/examples/fps_counter.gd" id="1_2bb2w"]
+[ext_resource type="Script" uid="uid://ccr6y1wcl4uce" path="res://addons/blanket/examples/ui.gd" id="1_t1jar"]
+[ext_resource type="Texture2D" uid="uid://bxwu6ssqj5w2e" path="res://addons/blanket/examples/icons/page_previous.svg" id="3_w8kq4"]
+[ext_resource type="Texture2D" uid="uid://bsg8fq4uaxmw0" path="res://addons/blanket/examples/icons/page_next.svg" id="4_m2xvh"]
+[ext_resource type="Texture2D" uid="uid://b1d2vsbxdd67y" path="res://addons/blanket/examples/icons/play.svg" id="5_t9fj3"]
+[ext_resource type="Texture2D" uid="uid://cykmg3edms1kk" path="res://addons/blanket/examples/icons/pause.svg" id="6_p4w7z"]
+[ext_resource type="Texture2D" uid="uid://crmt1lvd57w6n" path="res://addons/blanket/examples/icons/box_mesh.svg" id="7_c5m8w"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_m5bk7"]
 device = -1
@@ -81,7 +81,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="FpsCounter" type="Label" parent="Margin" unique_id=792036551]
+[node name="FPSCounter" type="Label" parent="Margin" unique_id=792036551]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
