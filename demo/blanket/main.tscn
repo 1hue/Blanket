@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://g813oa3u8glg"]
 
-[ext_resource type="Script" uid="uid://x3cr4jp6yjen" path="res://addons/blanket/examples/main.gd" id="1_au1l0"]
-[ext_resource type="PackedScene" uid="uid://bwj5ghiabg4gj" path="res://addons/blanket/examples/camera_rig.tscn" id="3_d70j4"]
-[ext_resource type="ArrayMesh" uid="uid://miy30mltnkue" path="res://addons/blanket/examples/resources/complex.tres" id="4_7a6vi"]
-[ext_resource type="ArrayMesh" uid="uid://dxcd5bxbkmt8c" path="res://addons/blanket/examples/resources/pyramid.tres" id="5_au1l0"]
-[ext_resource type="ArrayMesh" uid="uid://jr86rgt5b3c5" path="res://addons/blanket/examples/resources/dome.tres" id="6_kbqbn"]
+[ext_resource type="Script" uid="uid://x3cr4jp6yjen" path="res://demo/blanket/main.gd" id="1_au1l0"]
+[ext_resource type="PackedScene" uid="uid://bwj5ghiabg4gj" path="res://demo/blanket/camera_rig.tscn" id="3_d70j4"]
+[ext_resource type="ArrayMesh" uid="uid://miy30mltnkue" path="res://demo/blanket/resources/complex.tres" id="4_7a6vi"]
+[ext_resource type="ArrayMesh" uid="uid://dxcd5bxbkmt8c" path="res://demo/blanket/resources/pyramid.tres" id="5_au1l0"]
+[ext_resource type="ArrayMesh" uid="uid://jr86rgt5b3c5" path="res://demo/blanket/resources/dome.tres" id="6_kbqbn"]
 [ext_resource type="Script" uid="uid://bgvm7sqcuvpec" path="res://addons/blanket/blanket.gd" id="7_7a6vi"]
-[ext_resource type="ArrayMesh" uid="uid://dt8n7xksfllk7" path="res://addons/blanket/examples/resources/house.tres" id="7_iscmt"]
-[ext_resource type="Texture2D" uid="uid://brlrmkr4qyebn" path="res://addons/blanket/examples/resources/texture_09.png" id="8_7a6vi"]
-[ext_resource type="PackedScene" uid="uid://b78ar5f5dpio4" path="res://addons/blanket/examples/ui.tscn" id="9_qk4mt"]
+[ext_resource type="ArrayMesh" uid="uid://dt8n7xksfllk7" path="res://demo/blanket/resources/house.tres" id="7_iscmt"]
+[ext_resource type="Texture2D" uid="uid://brlrmkr4qyebn" path="res://demo/blanket/resources/texture_09.png" id="8_7a6vi"]
+[ext_resource type="PackedScene" uid="uid://b78ar5f5dpio4" path="res://demo/blanket/ui.tscn" id="9_qk4mt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
 sky_top_color = Color(0.3268, 0.5073, 0.76, 1)

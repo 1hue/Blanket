@@ -3,8 +3,8 @@
 
 extends Node3D
 
-const CameraRig = preload("res://addons/blanket/examples/camera_rig.gd")
-const DemoUI = preload("res://addons/blanket/examples/ui.gd")
+const CameraRig = preload("res://demo/blanket/camera_rig.gd")
+const DemoUI = preload("res://demo/blanket/ui.gd")
 
 @onready var blanket: Blanket = get_node_or_null("Blanket")
 @onready var camera_rig: CameraRig = $CameraRig

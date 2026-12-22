@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cc7tv4kbbad8b"]
 
-[ext_resource type="Shader" uid="uid://bol7on1lvay4v" path="res://addons/blanket/examples/resources/wireframe.gdshader" id="1_x7k2m"]
+[ext_resource type="Shader" uid="uid://bol7on1lvay4v" path="res://demo/blanket/resources/wireframe.gdshader" id="1_x7k2m"]
 
 [resource]
 render_priority = 0

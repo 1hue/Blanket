@@ -1,9 +1,9 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://dxcd5bxbkmt8c"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r06te"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m5ps3"]
 resource_name = "Circle_001_1"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_rvndy"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_yhf7k"]
 _surfaces = [{
 "aabb": AABB(-2.598076, 0, -1.375, 5.196152, 3, 3),
 "format": 34896613377,
@@ -25,7 +25,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 21,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUAAwAGAAQABwAIAAkACgALAAwADQAOAA8ADQAQAA4A"),
-"material": SubResource("StandardMaterial3D_r06te"),
+"material": SubResource("StandardMaterial3D_m5ps3"),
 "name": "Circle_001_1",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -33,4 +33,4 @@ _surfaces = [{
 "vertex_data": PackedByteArray("/3////9/EccAAAAA//8RxwAAAAAAABHH/3////9/45L/fwAA///jkgAAAAD//9+d//8AAP//353/f////38Rx///AAAAABHH//8AAP//Ecf/f////38b7QAAAAAAABvt//8AAAAAG+0AAAAA////P///AAAAAP8/AAAAAAAA/z///wAA////P3DhG71w4Ru9cOEbvf///3////9/KfFUMlSy1I7iwnFh4sJxYeLCcWH///9/////f////38AAP9/AAD/fwAA/38AAP9/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_rvndy")
+shadow_mesh = SubResource("ArrayMesh_yhf7k")

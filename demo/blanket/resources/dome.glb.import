@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dyelsxmtw4h5n"
-path="res://.godot/imported/pyramid.glb-a8faecd459021b26a7f69c6c982ec313.scn"
+uid="uid://byw8bxnyhvqey"
+path="res://.godot/imported/dome.glb-2bd3aa353c90369940d0314ebe77951f.scn"
 
 [deps]
 
-source_file="res://addons/blanket/examples/resources/pyramid.glb"
-dest_files=["res://.godot/imported/pyramid.glb-a8faecd459021b26a7f69c6c982ec313.scn"]
+source_file="res://demo/blanket/resources/dome.glb"
+dest_files=["res://.godot/imported/dome.glb-2bd3aa353c90369940d0314ebe77951f.scn"]
 
 [params]
 
@@ -42,14 +42,14 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "meshes": {
-"pyramid_Circle_001": {
+"dome_Sphere_005": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://addons/blanket/examples/resources/pyramid.tres",
-"save_to_file/path": "uid://dxcd5bxbkmt8c"
+"save_to_file/fallback_path": "res://demo/blanket/resources/dome.tres",
+"save_to_file/path": "uid://jr86rgt5b3c5"
 }
 }
 }

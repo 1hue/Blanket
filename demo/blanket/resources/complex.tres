@@ -1,13 +1,13 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://miy30mltnkue"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kp5s1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oydo3"]
 resource_name = "Material.001"
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
 roughness = 0.5
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_4rerd"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_cak2u"]
 _surfaces = [{
 "aabb": AABB(-1, 0, -1.7666427, 2, 2.62345, 4.890775),
 "format": 34896613377,
@@ -29,7 +29,7 @@ _surfaces = [{
 "format": 34896613407,
 "index_count": 54,
 "index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsACwAKAAwADQAOAA8ADQAPABAAEQASABMAEQATABQAFQAWABcAFQAXABgAGQAaABsAHAAdAB4AHwAgACEAIgAjACQAJQAmACcAKAApACoAKwAsAC0A"),
-"material": SubResource("StandardMaterial3D_kp5s1"),
+"material": SubResource("StandardMaterial3D_oydo3"),
 "name": "Material.001",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -37,4 +37,4 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAow9CQEOyDLv//yn0Q7Ouu6vwafxDs//8AANCQtrk+a4KI//+2uf//KMPQkLa5AAAow9CQn/E+a4KI//+f8QAAAAAgKJ/x//8AANCQtMX//yjD0JAOw///AAAgKA7D//8owyAoL8Hrrur8dTxN5euu6vwaf0rogy7//8p9fuWDLv//JjuL4gAAKMPQkD30AAAowyAoxOmDLv//JjsG8YMu///KfUD7//8ow9CQP9Trrur8Gn+J1Ouu6vx1PDTU//8owyAoDtQAACjDICjo9f//KMMgKOj1667q/HU86PU+a4KI//8e6AAAKMPQkB7o//8ow9CQHuj//yjDICj//wAAKMMgKP////8AACAo//8AACjD0JCO0Ouu6vwaf47Q//8ow9CQjtAAACjD0JD/8wAAAAAgKP/zAAAowyAo//MAACjDICi89euu6vx1PLz1gy7//yY7vPUAAAAAIChP4P//AAAgKE/g7GkjIwAAT+Az5v4GM+b+BjPm/gaxNAYcsTQGHLE0BhxVStZ7VUrWe1VK1nvhRo4cjlE4F45ROBcIX3sQ5MuWGIPKvhXNy2cYLc0/GzNYyqOaXrqrHFopplTolDHOti8EuLa6A9G2QQTctn0E9LdtIvS3bSL0t20ix9BYEsfQWBLH0FgSbGps6mxqbOpsamzqieg6EInoOhCJ6DoQIkZFjCJGRYwiRkWM47VQI+O1UCPjtVAjbE9sT2xPbE9sT2xP")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_4rerd")
+shadow_mesh = SubResource("ArrayMesh_cak2u")

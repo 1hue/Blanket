@@ -7,13 +7,13 @@ SPDX-FileCopyrightText = "© 2026 1hue"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "addons/blanket/examples/icons/*.svg"
+path = "demo/blanket/icons/*.svg"
 precedence = "override"
 SPDX-FileCopyrightText = ["2014-present Godot Engine contributors", "2007-2014 Juan Linietsky, Ariel Manzur"]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "addons/blanket/examples/resources/texture_*.png"
+path = "demo/blanket/resources/texture_*.png"
 precedence = "override"
 SPDX-FileCopyrightText = "Kenney (www.kenney.nl)"
 SPDX-License-Identifier = "CC0-1.0"

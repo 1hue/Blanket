@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0fmm14dd75aj"
-path="res://.godot/imported/house.glb-dd5aa485b3d7894c826ea3cc1d7a0401.scn"
+path="res://.godot/imported/house.glb-ec6287718f47034ebd4df9af34f4c182.scn"
 
 [deps]
 
-source_file="res://addons/blanket/examples/resources/house.glb"
-dest_files=["res://.godot/imported/house.glb-dd5aa485b3d7894c826ea3cc1d7a0401.scn"]
+source_file="res://demo/blanket/resources/house.glb"
+dest_files=["res://.godot/imported/house.glb-ec6287718f47034ebd4df9af34f4c182.scn"]
 
 [params]
 
@@ -48,7 +48,7 @@ _subresources={
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://addons/blanket/examples/resources/house.tres",
+"save_to_file/fallback_path": "res://demo/blanket/resources/house.tres",
 "save_to_file/path": "uid://dt8n7xksfllk7"
 }
 }

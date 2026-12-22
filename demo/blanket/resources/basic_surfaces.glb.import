@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://byw8bxnyhvqey"
-path="res://.godot/imported/dome.glb-0795478a85a209252eae370c6dc27943.scn"
+uid="uid://c8s08wrsa8eqf"
+path="res://.godot/imported/basic_surfaces.glb-a9d89766e260e3bd9e9a0eaca8ed5a03.scn"
 
 [deps]
 
-source_file="res://addons/blanket/examples/resources/dome.glb"
-dest_files=["res://.godot/imported/dome.glb-0795478a85a209252eae370c6dc27943.scn"]
+source_file="res://demo/blanket/resources/basic_surfaces.glb"
+dest_files=["res://.godot/imported/basic_surfaces.glb-a9d89766e260e3bd9e9a0eaca8ed5a03.scn"]
 
 [params]
 
@@ -40,19 +40,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"meshes": {
-"dome_Sphere_005": {
-"generate/lightmap_uv": 0,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://addons/blanket/examples/resources/dome.tres",
-"save_to_file/path": "uid://jr86rgt5b3c5"
-}
-}
-}
+_subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
