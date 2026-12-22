@@ -2,9 +2,10 @@ ANNOTATE = xargs -r reuse annotate --copyright=1hue --license=MIT --template=com
 SHADERS = '*.gdshader' '*.gdshaderinc' '*.glsl' '*.glsl.inc'
 REPO := $(basename $(notdir $(shell git remote get-url origin)))
 BRANCH := $(shell git branch --show-current)
-VERSION := $(shell sed -n 's/^version="\(.*\)"/\1/p' addons/blanket/plugin.cfg)
+PLUGIN_CFG = addons/blanket/plugin.cfg
+VERSION := $(shell sed -n 's/^version="\(.*\)"/\1/p' $(PLUGIN_CFG))
 
-.PHONY: copyright zip zip-release
+.PHONY: copyright zip zip-release bump
 
 # Add missing SPDX headers, extend year range in files changed since last commit
 copyright:
@@ -18,4 +19,21 @@ zip:
 	git archive --format=zip --prefix=$(REPO)-$(BRANCH)/ -o $(REPO)-$(BRANCH).zip HEAD
 
 zip-release:
-	git archive --format=zip -o $(REPO)-v$(VERSION)-store.zip HEAD -- addons
+	git archive --format=zip -o $(REPO)-v$(VERSION)-store.zip HEAD -- addons demo
+
+bump: level ?= patch
+bump: parts := $(subst ., ,$(VERSION))
+bump: major = $(word 1,$(parts))
+bump: minor = $(word 2,$(parts))
+bump: patch = $(word 3,$(parts))
+bump: increment = $(shell echo $$(($(1) + 1)))
+bump: bumped_major = $(call increment,$(major)).0.0
+bump: bumped_minor = $(major).$(call increment,$(minor)).0
+bump: bumped_patch = $(major).$(minor).$(call increment,$(patch))
+bump: new_version = $(bumped_$(level))
+bump:
+	$(if $(new_version),,$(error level must be major, minor or patch))
+	@sed -i 's/^version=".*"/version="$(new_version)"/' $(PLUGIN_CFG)
+	@echo "$(VERSION) -> $(new_version)"
+	git commit -m "Bump to $(new_version)" -- $(PLUGIN_CFG)
+	git tag -a v$(new_version) -m "v$(new_version)"
